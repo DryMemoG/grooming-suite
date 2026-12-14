@@ -27,9 +27,14 @@ export async function authRoutes(app: FastifyInstance) {
     }
 
     const accessToken = await reply.jwtSign(
-      { sub: usuario.id, rol: usuario.rol.nombre, sucursalId: usuario.sucursalId },
-      { expiresIn: '15m' },
-    );
+  {
+    sub: usuario.id,
+    rol: usuario.rol.nombre,
+    sucursalId: usuario.sucursalId,
+    permisos: usuario.rol.permisos,
+  },
+  { expiresIn: '15m' },
+);
 
     const refreshToken = await issueRefreshToken(usuario.id);
 
@@ -70,9 +75,14 @@ export async function authRoutes(app: FastifyInstance) {
     });
 
     const accessToken = await reply.jwtSign(
-      { sub: usuario.id, rol: usuario.rol.nombre, sucursalId: usuario.sucursalId },
-      { expiresIn: '15m' },
-    );
+  {
+    sub: usuario.id,
+    rol: usuario.rol.nombre,
+    sucursalId: usuario.sucursalId,
+    permisos: usuario.rol.permisos,
+  },
+  { expiresIn: '15m' },
+);
 
     reply.setCookie(REFRESH_COOKIE_NAME, result.newToken, {
       httpOnly: true,
