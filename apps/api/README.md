@@ -43,12 +43,6 @@ Backend del núcleo: Fastify + Prisma 7 + PostgreSQL.
   el usuario ya existe en tu base, `upsert` no toca nada y seguís logueado
   con la contraseña vieja (nos pasó, ya está corregido).
 
-## Pendiente
-
-- Hook de autorización por permisos (`requirePermission('clientes.crear')`,
-  etc.) usando el campo `Rol.permisos` — se arma junto con el primer CRUD,
-  no tiene sentido antes de tener una ruta real que proteger.
-
 ## Notas de dependencias
 
 - **`zod` no es una dependencia directa de este paquete, a propósito.**
@@ -64,3 +58,20 @@ Backend del núcleo: Fastify + Prisma 7 + PostgreSQL.
 - `POST /auth/login` — `{ email, password }` → `{ accessToken, usuario }` + cookie `refreshToken`
 - `POST /auth/refresh` — sin body, usa la cookie → `{ accessToken }` + rota la cookie
 - `POST /auth/logout` — sin body, revoca el refresh token y limpia la cookie
+- `GET /clientes` — `clientes.ver`; activos de la sucursal del token
+- `POST /clientes` — `clientes.crear`; `registradoPorId` sale del JWT → 201
+- `GET /clientes/:id` — `clientes.ver`; incluye mascotas activas
+- `PATCH /clientes/:id` — `clientes.editar`
+- `DELETE /clientes/:id` — `clientes.eliminar`; soft delete (`activo=false`) → 204
+
+## Probar la API
+
+La colección de Postman está versionada en `docs/postman/`:
+
+- `grooming_suite.postman_collection.json`
+- `grooming_suite_local.postman_environment.json` (importarlo y llenar
+  `adminPassword` y `sucursalId` localmente; no commitear la contraseña)
+
+Cada request lleva tests; **al agregar un endpoint nuevo, se agrega también
+a la colección.** El Skill `.claude/skills/probar-endpoints/` describe cómo
+Claude ejecuta el flujo completo y muestra qué se envió y qué se devolvió.
