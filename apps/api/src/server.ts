@@ -5,6 +5,7 @@ import jwt from '@fastify/jwt';
 import { getBranding } from './config/branding.js';
 import { prisma } from './lib/prisma.js';
 import { authRoutes } from './modules/auth/routes.js';
+import { clientesRoutes } from './modules/clientes/routes.js';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -30,6 +31,7 @@ if (!jwtSecret) {
 await app.register(cookie);
 await app.register(jwt, { secret: jwtSecret });
 await app.register(authRoutes);
+await app.register(clientesRoutes);
 
 app.get('/health', async () => ({ status: 'ok' }));
 app.get('/config/branding', async () => getBranding());
