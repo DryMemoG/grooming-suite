@@ -2,6 +2,8 @@
 
 Backend del núcleo: Fastify + Prisma 7 + PostgreSQL.
 
+> Documentación completa en el [manual técnico](../../docs/README.md).
+
 ## Setup local
 
 1. `cp .env.example .env` y completá `DATABASE_URL` con tu Postgres local.
@@ -10,7 +12,7 @@ Backend del núcleo: Fastify + Prisma 7 + PostgreSQL.
 3. `pnpm install` (desde la raíz del monorepo) — esto además dispara `prisma generate` automáticamente vía `postinstall`.
 4. `pnpm --filter @grooming-suite/api exec prisma migrate dev` — crea las tablas.
 5. `pnpm --filter @grooming-suite/api exec prisma db seed` — carga sucursal, roles y usuario admin base.
-6. `pnpm dev:api` (desde la raíz) — levanta el servidor.
+6. `pnpm --filter @grooming-suite/api dev` (desde la raíz) — levanta el servidor.
 
 ## Notas sobre Prisma 7 (por qué el código no se ve como en la mayoría de tutoriales)
 
