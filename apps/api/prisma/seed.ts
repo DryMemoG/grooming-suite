@@ -1,11 +1,11 @@
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../src/generated/prisma';
-import { hashPassword } from '../src/modules/auth/password.js';
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../src/generated/prisma";
+import { hashPassword } from "../src/modules/auth/password.js";
 
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
-  throw new Error('Falta la variable de entorno DATABASE_URL');
+  throw new Error("Falta la variable de entorno DATABASE_URL");
 }
 
 const adapter = new PrismaPg({ connectionString });
@@ -13,10 +13,9 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   const sucursal = await prisma.sucursal.upsert({
-    where: { id: "sucursal-principal" },
+    where: { nombre: "Sucursal Principal" },
     update: {},
     create: {
-      id: "sucursal-principal",
       nombre: "Sucursal Principal",
     },
   });
@@ -42,7 +41,7 @@ async function main() {
   await prisma.usuario.upsert({
     where: { email: "admin@grooming-suite.local" },
     update: {
-      passwordHash: await hashPassword('Warhammer'),
+      passwordHash: await hashPassword("Warhammer"),
     },
     create: {
       nombre: "Admin",
@@ -55,6 +54,22 @@ async function main() {
 
   console.log("Seed completo: sucursal, roles y usuario admin creados.");
 }
+await prisma.rol.upsert({
+  where: { nombre: "Administrador" },
+  update: { permisos: ["*"] },
+  create: { nombre: "Administrador", permisos: ["*"] },
+});
+
+await prisma.rol.upsert({
+  where: { nombre: "Groomer" },
+  update: {
+    permisos: ["clientes.ver", "mascotas.ver", "citas.ver", "citas.editar"],
+  },
+  create: {
+    nombre: "Groomer",
+    permisos: ["clientes.ver", "mascotas.ver", "citas.ver", "citas.editar"],
+  },
+});
 
 main()
   .catch((e) => {

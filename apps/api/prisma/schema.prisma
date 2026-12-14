@@ -9,7 +9,7 @@ datasource db {
 
 model Sucursal {
   id        String   @id @default(cuid())
-  nombre    String
+  nombre    String   @unique
   direccion String?
   telefono  String?
   activa    Boolean  @default(true)
